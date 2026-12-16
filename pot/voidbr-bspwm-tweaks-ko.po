@@ -1,0 +1,57 @@
+# Chili Tradutor Go - 2.1.31-20261203
+# Copyright (C) 2019-2026 Vilmar Catafesta <vcatafesta@gmail.com>
+# This file is distributed under the same license as the voidbr-bspwm-tweaks package.
+msgid ""
+msgstr ""
+"Project-Id-Version: voidbr-bspwm-tweaks\n"
+"POT-Creation-Date: 2026-12-15 17:42-0400\n"
+"PO-Revision-Date: 2026-12-15 17:42-0400\n"
+"Last-Translator: Vilmar Catafesta <vcatafesta@gmail.com>\n"
+"Language-Team: ko <https://github.com/chililinux/chili-tradutor-go>\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: usr/bin/voidbr-bspwm-tweaks:94
+msgid "Aparência, janelas, barra, papel de parede, áreas de trabalho, teclado e mouse"
+msgstr "모양, 창, 바, 배경 화면, 작업 공간, 키보드와 마우스"
+
+#: usr/bin/voidbr-bspwm-tweaks:102
+msgid "Azul Nord (VoidBR bspwm)"
+msgstr "Nord 파랑 (VoidBR bspwm)"
+
+#: usr/bin/voidbr-bspwm-tweaks:116
+msgid "📝 Editar os atalhos (sxhkdrc)"
+msgstr "📝 단축키 편집 (sxhkdrc)"
+
+#: usr/bin/voidbr-bspwm-tweaks:117
+msgid "📝 Editar o bspwmrc"
+msgstr "📝 bspwmrc 편집"
+
+#: usr/bin/voidbr-bspwm-tweaks:118
+msgid "Volta ao bspwm original: o bspwmrc e o sxhkdrc de exemplo do pacote, sem polybar nem nada do VoidBR."
+msgstr "원래 bspwm으로: 패키지 예제 bspwmrc와 sxhkdrc, polybar와 VoidBR 없음."
+
+#: usr/bin/voidbr-bspwm-tweaks:120
+msgid "Volta ao visual VoidBR completo: polybar, atalhos, cores e papel de parede."
+msgstr "VoidBR 전체 모양으로: polybar, 단축키, 색상, 배경 화면."
+
+#: usr/bin/voidbr-bspwm-tweaks:121
+msgid "O bspwmrc e o sxhkdrc viram os de exemplo do pacote bspwm (Super+Enter abre o terminal), sem polybar e sem papel de parede do VoidBR. Vale no próximo login. Para voltar, use o botão Padrão VoidBR ou rode voidbr-bspwm-tweaks --padrao-voidbr no terminal. Os arquivos atuais ficam guardados em ~/.voidbr-skel-backup-<data>."
+msgstr "bspwmrc와 sxhkdrc가 bspwm 패키지의 예제로 바뀝니다 (Super+Enter로 터미널 열기). polybar와 VoidBR 배경 화면은 없습니다. 다음 로그인 때 적용됩니다. 되돌리려면 VoidBR 기본값 버튼을 쓰거나 터미널에서 voidbr-bspwm-tweaks --padrao-voidbr를 실행하세요. 현재 파일은 ~/.voidbr-skel-backup-<날짜>에 보관됩니다."
+
+#: usr/bin/voidbr-bspwm-tweaks:126
+msgid "A barra do VoidBR é a polybar; o espaço dela na tela acompanha a posição e a altura."
+msgstr "VoidBR 바는 polybar입니다. 화면의 바 공간은 위치와 높이를 따릅니다."
+
+#: usr/bin/voidbr-bspwm-tweaks:207
+#, python-format
+msgid "a seção [%s] não está no %s."
+msgstr "[%s] 섹션이 %s에 없습니다."
+
+#: usr/bin/voidbr-bspwm-tweaks:263
+#, python-format
+msgid "%s não encontrado (pacote bspwm)."
+msgstr "%s을(를) 찾을 수 없음 (bspwm 패키지)."

@@ -1,0 +1,277 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+#
+#   voidbr-bspwm-tweaks
+#   Created: ter 15 dez 2026 20:43:51 -04
+#   Altered: ter 15 dez 2026 20:43:51 -04
+#
+#   Copyright (c) 2026, Vilmar Catafesta <vcatafesta@gmail.com>
+#   Copyright (c) 2026, VoidLinuxBR Team
+#   Assembled By Vilmar Catafesta for the VoidBR project.
+#   All rights reserved.
+#
+#   - v1.0 (2026-12-15): Versão inicial — GTK4 + PyGObject, no padrão dos outros
+#     voidbr-*-tweaks, com a base comum dos sabores X11 (voidbr-utils:
+#     /usr/lib/voidbr/voidbr_x11_tweaks.py). Abas Aparência, Janelas (cor de
+#     destaque, borda, espaço entre janelas, foco), Barra (polybar), Papel de
+#     parede, Áreas de trabalho, Teclado/mouse/touchpad (com a lista de atalhos
+#     do sxhkd), Idioma e região e Tela de login; botões 👤 Usuário, 🗂️ Perfis,
+#     🔵 Padrão bspwm, ↩️ Padrão VoidBR e ✅ Aplicar. Textos traduzidos
+#     (gettext, domínio voidbr-bspwm-tweaks).
+#
+#   Redistribution and use in source and binary forms, with or without
+#   modification, are permitted provided that the following conditions
+#   are met:
+#   1. Redistributions of source code must retain the above copyright
+#      notice, this list of conditions and the following disclaimer.
+#   2. Redistributions in binary form must reproduce the above copyright
+#      notice, this list of conditions and the following disclaimer in the
+#      documentation and/or other materials provided with the distribution.
+#
+#   THIS SOFTWARE IS PROVIDED BY Vilmar Catafesta ''AS IS'' AND ANY EXPRESS OR
+#   IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+#   OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+#   IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+#   INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+#   NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+#   DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+#   THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+#   (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+#   THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+##############################################################################
+"""
+VoidBR bspwm Tweaks - ajustes do bspwm do VoidBR sem abrir arquivo de
+configuração.
+
+Requer: PyGObject (GTK4) e o voidbr-utils (base comum dos Tweaks X11).
+
+O que o app altera (sempre no usuário atual):
+    ~/.config/bspwm/voidbr-tweaks.sh  borda, espaço, foco, cor de destaque, áreas
+                                      de trabalho e o espaço da barra (lido no fim
+                                      do bspwmrc e rodado na hora pelo Aplicar)
+    ~/.config/polybar/config.ini      posição e altura da barra
+    ~/.config/bspwm/autostart.sh      chama o voidbr-x11-apply (papel e teclado)
+    aparência, papel de parede, teclado, mouse e touchpad: ver voidbr_x11_tweaks
+"""
+
+import os
+import re
+import shutil
+import subprocess
+import sys
+
+import gettext
+
+sys.path.insert(0, "/usr/lib/voidbr")
+import voidbr_x11_tweaks as x11  # noqa: E402
+
+gettext.bindtextdomain("voidbr-bspwm-tweaks", "/usr/share/locale")
+_ = gettext.translation("voidbr-bspwm-tweaks", "/usr/share/locale", fallback=True).gettext
+
+VERSAO = "1.0"
+PASTA = os.path.join(x11.CONFIG, "bspwm")
+BSPWMRC = os.path.join(PASTA, "bspwmrc")
+AUTOSTART = os.path.join(PASTA, "autostart.sh")
+TWEAKS = os.path.join(PASTA, "voidbr-tweaks.sh")
+SXHKDRC = os.path.join(PASTA, "sxhkd", "sxhkdrc")
+POLYBAR = os.path.join(x11.CONFIG, "polybar", "config.ini")
+POLYBAR_LAUNCH = os.path.join(x11.CONFIG, "polybar", "launch.sh")
+BARRA = "bar/mainbar-bspwm"
+EXEMPLOS = "/usr/share/doc/bspwm/examples"
+LINHA_TWEAKS = '[ -r "$HOME/.config/bspwm/voidbr-tweaks.sh" ] && . "$HOME/.config/bspwm/voidbr-tweaks.sh"'
+
+
+def _secao(txt, nome):
+    m = re.search(rf"^\[{re.escape(nome)}\]\n(.*?)(?=^\[|\Z)", txt or "", flags=re.M | re.S)
+    return m
+
+
+class Bspwm(x11.Sabor):
+    nome = "bspwm"
+    chave = "bspwm"
+    versao = VERSAO
+    app_id = "org.voidbr.BspwmTweaks"
+    subtitulo = _("Aparência, janelas, barra, papel de parede, áreas de trabalho, teclado e mouse")
+    campos = {"gtk_tema", "icones", "cursor", "cursor_tamanho", "fonte",
+              "destaque", "borda", "espaco", "foco",
+              "barra_posicao", "barra_altura",
+              "areas",
+              "papel", "papel_modo", "papel_trocar",
+              "repeticao_atraso", "repeticao_taxa",
+              "toque", "rolagem_natural", "velocidade"}
+    destaques = [("5e81ac", _("Azul Nord (VoidBR bspwm)"))] + x11.DESTAQUES
+    PADRAO = {
+        "gtk_tema": "Tokyonight-Dark-Theme", "icones": "Tokyonight-Dark-Icons",
+        "cursor": "Nordic-cursors", "cursor_tamanho": 24, "fonte": "Sans 10",
+        "destaque": "5e81ac", "borda": 2, "espaco": 10, "foco": "mouse",
+        "barra_posicao": "top", "barra_altura": 30,
+        "areas": 10,
+        "papel": "/usr/share/backgrounds/voidbr/voidbr-wallpaper.avif",
+        "papel_modo": "fill", "papel_trocar": False,
+        "repeticao_atraso": 500, "repeticao_taxa": 30,
+        "toque": True, "rolagem_natural": False, "velocidade": 0,
+    }
+    arquivos_skel = [".config/bspwm", ".config/polybar", ".config/sxhkd", ".fehbg",
+                     ".config/voidbr/x11-tweaks.conf"] + x11.ARQ_GTK
+    editar = [(_("📝 Editar os atalhos (sxhkdrc)"), SXHKDRC),
+              (_("📝 Editar o bspwmrc"), BSPWMRC)]
+    tooltip_sabor = _("Volta ao bspwm original: o bspwmrc e o sxhkdrc de exemplo do pacote, sem "
+                      "polybar nem nada do VoidBR.")
+    tooltip_voidbr = _("Volta ao visual VoidBR completo: polybar, atalhos, cores e papel de parede.")
+    dica_padrao_sabor = _("O bspwmrc e o sxhkdrc viram os de exemplo do pacote bspwm (Super+Enter "
+                          "abre o terminal), sem polybar e sem papel de parede do VoidBR. Vale no "
+                          "próximo login. Para voltar, use o botão Padrão VoidBR ou rode "
+                          "voidbr-bspwm-tweaks --padrao-voidbr no terminal. Os arquivos atuais "
+                          "ficam guardados em ~/.voidbr-skel-backup-<data>.")
+    nota_barra = _("A barra do VoidBR é a polybar; o espaço dela na tela acompanha a posição e "
+                   "a altura.")
+    opcoes_barra_altura = (20, 48, 2)
+
+    def rodando(self):
+        return x11.tem_x() and x11.rodando("bspwm")
+
+    # ----- tudo do bspwm vai num script só (voidbr-tweaks.sh) -----
+    def _ler_bspc(self, v):
+        txt = (x11.ler(BSPWMRC) or "") + "\n" + (x11.ler(TWEAKS) or "")
+        for linha in txt.splitlines():
+            linha = linha.strip()
+            m = re.match(r"bspc\s+config\s+(\w+)\s+\"?([^\"\s]+)\"?", linha)
+            if m:
+                chave, val = m.groups()
+                if chave == "border_width" and val.isdigit():
+                    v["borda"] = int(val)
+                elif chave == "window_gap" and val.isdigit():
+                    v["espaco"] = int(val)
+                elif chave == "focus_follows_pointer":
+                    v["foco"] = "mouse" if val == "true" else "clique"
+                elif chave == "focused_border_color" and re.match(r"#[0-9a-fA-F]{6}$", val):
+                    v["destaque"] = val[1:].lower()
+            m = re.match(r"bspc\s+monitor\s+(?:\S+\s+)?-d\s+(.+)$", linha)
+            if m:
+                nomes = m.group(1).split()
+                if nomes and not nomes[0].startswith("$"):
+                    v["areas"] = len(nomes)
+                else:
+                    n = re.search(r"seq\s+(?:-s\s+'\s'\s+)?1\s+(\d+)", linha)
+                    if n:
+                        v["areas"] = int(n.group(1))
+
+    def ler_janelas(self, v):
+        self._ler_bspc(v)
+
+    def ler_areas(self, v):
+        self._ler_bspc(v)
+
+    def _gravar_tweaks(self, v):
+        topo = v["barra_posicao"] == "top"
+        alt = int(v["barra_altura"])
+        x11.gravar(TWEAKS, (
+            "#!/bin/sh\n"
+            "# Gerado pelo VoidBR bspwm Tweaks (lido no fim do bspwmrc)\n"
+            "# Para voltar ao padrão: VoidBR bspwm Tweaks -> Padrão VoidBR\n"
+            f"bspc config border_width {int(v['borda'])}\n"
+            f"bspc config window_gap {int(v['espaco'])}\n"
+            f"bspc config focus_follows_pointer {'true' if v['foco'] == 'mouse' else 'false'}\n"
+            f"bspc config focused_border_color \"#{v['destaque']}\"\n"
+            f"bspc config top_padding {alt if topo else 10}\n"
+            f"bspc config bottom_padding {10 if topo else alt}\n"
+            f"bspc monitor -d $(seq -s ' ' 1 {int(v['areas'])})\n"))
+        os.chmod(TWEAKS, 0o755)
+        txt = x11.ler(BSPWMRC)
+        if txt is not None and "voidbr-tweaks.sh" not in txt:
+            x11.gravar(BSPWMRC, txt.rstrip("\n") +
+                       "\n\n# VoidBR bspwm Tweaks (vale por cima do que está acima)\n"
+                       + LINHA_TWEAKS + "\n")
+
+    def gravar_janelas(self, v):
+        self._gravar_tweaks(v)
+
+    def gravar_areas(self, v):
+        self._gravar_tweaks(v)
+
+    # ----- barra (polybar) -----
+    def ler_barra(self, v):
+        m = _secao(x11.ler(POLYBAR), BARRA)
+        if not m:
+            return
+        b = re.search(r"^[ \t]*bottom\s*=\s*(\w+)", m.group(1), flags=re.M)
+        v["barra_posicao"] = "bottom" if b and b.group(1).lower() == "true" else "top"
+        h = re.search(r"^[ \t]*height\s*=\s*(\d+)", m.group(1), flags=re.M)
+        if h:
+            v["barra_altura"] = int(h.group(1))
+
+    def gravar_barra(self, v):
+        txt = x11.ler(POLYBAR)
+        m = _secao(txt, BARRA)
+        if not m:
+            raise RuntimeError(_("a seção [%s] não está no %s.") % (BARRA, POLYBAR))
+        bloco = m.group(1)
+        bloco = x11.trocar_chave(bloco, r"^[ \t]*bottom\s*=.*$",
+                                 f"bottom = {'true' if v['barra_posicao'] == 'bottom' else 'false'}")
+        bloco = x11.trocar_chave(bloco, r"^[ \t]*height\s*=.*$", f"height = {int(v['barra_altura'])}")
+        x11.gravar(POLYBAR, txt[:m.start(1)] + bloco + txt[m.end(1):])
+        self._gravar_tweaks(v)   # o espaço da barra (padding) acompanha
+
+    # ----- papel de parede e teclado -----
+    def _garantir_apply(self):
+        txt = x11.ler(AUTOSTART)
+        if txt is None or "voidbr-x11-apply" in txt:
+            return
+        txt = re.sub(r"^[^#\n]*(\.fehbg|nitrogen --restore|feh --bg)[^\n]*\n", "", txt, flags=re.M)
+        x11.gravar(AUTOSTART, txt.rstrip("\n") +
+                   "\n# papel de parede e teclado do VoidBR bspwm Tweaks\nvoidbr-x11-apply &\n")
+
+    def gravar_papel(self, v):
+        self._garantir_apply()
+        x11.papel_gravar(v)
+
+    def gravar_teclado(self, v):
+        self._garantir_apply()
+        x11.teclado_gravar(v)
+
+    def recarregar(self, grupos):
+        if grupos & {"janelas", "areas", "barra"}:
+            # as linhas "bspc config/monitor" do bspwmrc e, por cima, as do Tweaks
+            # (sem rodar o bspwmrc inteiro, que abriria de novo a polybar, o conky...)
+            linhas = [l.strip() for l in (x11.ler(BSPWMRC) or "").splitlines()
+                      if re.match(r"\s*bspc\s+(config|monitor)\s", l)]
+            script = "\n".join(linhas) + "\n" + (x11.ler(TWEAKS) or "")
+            subprocess.run(["sh", "-c", script], stdout=subprocess.DEVNULL,
+                           stderr=subprocess.DEVNULL, timeout=30)
+        if "barra" in grupos and os.access(POLYBAR_LAUNCH, os.X_OK):
+            x11.soltar([POLYBAR_LAUNCH])
+
+    def atalhos(self):
+        lista, teclas = [], None
+        for linha in (x11.ler(SXHKDRC) or "").splitlines():
+            if not linha.strip() or linha.lstrip().startswith("#"):
+                continue
+            if not linha[0].isspace():
+                teclas = linha.strip()
+            elif teclas:
+                bonito = " + ".join(p.strip().capitalize() if p.strip() in ("super", "alt", "ctrl",
+                                                                            "shift") else p.strip()
+                                    for p in teclas.split("+"))
+                lista.append((bonito.replace(" + ", "+"), linha.strip()))
+                teclas = None
+        return lista
+
+    def padrao_sabor(self):
+        rc = os.path.join(EXEMPLOS, "bspwmrc")
+        sx = os.path.join(EXEMPLOS, "sxhkdrc")
+        if not (os.path.isfile(rc) and os.path.isfile(sx)):
+            raise RuntimeError(_("%s não encontrado (pacote bspwm).") % EXEMPLOS)
+        if os.path.isdir(PASTA):
+            shutil.rmtree(PASTA)
+        os.makedirs(PASTA)
+        txt = x11.ler(rc) + ("\n# Teclado do sistema (/etc/rc.conf)\n"
+                             "voidbr-session-keyboard -q x11 &\n")
+        x11.gravar(BSPWMRC, txt)
+        os.chmod(BSPWMRC, 0o755)
+        sxd = os.path.join(x11.CONFIG, "sxhkd", "sxhkdrc")
+        x11.gravar(sxd, (x11.ler(sx) or "").replace("urxvt", "xfce4-terminal"))
+        return False
+
+
+if __name__ == "__main__":
+    sys.exit(x11.main(Bspwm()))

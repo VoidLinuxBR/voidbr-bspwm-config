@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a2e45"/>
+      <stop offset="1" stop-color="#1a1b26"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="26" fill="url(#bg)"/>
+  <rect x="8.5" y="8.5" width="111" height="111" rx="25.5" fill="none" stroke="#414868" stroke-width="1"/>
+  <!-- janelas (bspwm) -->
+  <rect x="24" y="22" width="44" height="34" rx="4" fill="none" stroke="#7dcfff" stroke-width="4"/>
+  <rect x="74" y="22" width="30" height="15" rx="3" fill="none" stroke="#414868" stroke-width="4"/>
+  <rect x="74" y="41" width="30" height="15" rx="3" fill="none" stroke="#414868" stroke-width="4"/>
+  <g stroke-linecap="round" stroke-width="7">
+    <line x1="30" y1="80" x2="98" y2="80" stroke="#414868"/>
+    <line x1="30" y1="80" x2="70" y2="80" stroke="#7dcfff"/>
+    <line x1="30" y1="100" x2="98" y2="100" stroke="#414868"/>
+    <line x1="30" y1="100" x2="86" y2="100" stroke="#bb9af7"/>
+  </g>
+  <g fill="#c0caf5" stroke="#1a1b26" stroke-width="3">
+    <circle cx="70" cy="80" r="9"/>
+    <circle cx="86" cy="100" r="9"/>
+  </g>
+</svg>

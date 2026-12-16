@@ -1,0 +1,57 @@
+# Chili Tradutor Go - 2.1.31-20261203
+# Copyright (C) 2019-2026 Vilmar Catafesta <vcatafesta@gmail.com>
+# This file is distributed under the same license as the voidbr-bspwm-tweaks package.
+msgid ""
+msgstr ""
+"Project-Id-Version: voidbr-bspwm-tweaks\n"
+"POT-Creation-Date: 2026-12-15 17:42-0400\n"
+"PO-Revision-Date: 2026-12-15 17:42-0400\n"
+"Last-Translator: Vilmar Catafesta <vcatafesta@gmail.com>\n"
+"Language-Team: es <https://github.com/chililinux/chili-tradutor-go>\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: usr/bin/voidbr-bspwm-tweaks:94
+msgid "Aparência, janelas, barra, papel de parede, áreas de trabalho, teclado e mouse"
+msgstr "Apariencia, ventanas, barra, fondo de pantalla, áreas de trabajo, teclado y ratón"
+
+#: usr/bin/voidbr-bspwm-tweaks:102
+msgid "Azul Nord (VoidBR bspwm)"
+msgstr "Azul Nord (VoidBR bspwm)"
+
+#: usr/bin/voidbr-bspwm-tweaks:116
+msgid "📝 Editar os atalhos (sxhkdrc)"
+msgstr "📝 Editar los atajos (sxhkdrc)"
+
+#: usr/bin/voidbr-bspwm-tweaks:117
+msgid "📝 Editar o bspwmrc"
+msgstr "📝 Editar bspwmrc"
+
+#: usr/bin/voidbr-bspwm-tweaks:118
+msgid "Volta ao bspwm original: o bspwmrc e o sxhkdrc de exemplo do pacote, sem polybar nem nada do VoidBR."
+msgstr "Vuelve al bspwm original: el bspwmrc y el sxhkdrc de ejemplo del paquete, sin polybar ni nada de VoidBR."
+
+#: usr/bin/voidbr-bspwm-tweaks:120
+msgid "Volta ao visual VoidBR completo: polybar, atalhos, cores e papel de parede."
+msgstr "Vuelve al aspecto completo de VoidBR: polybar, atajos, colores y fondo."
+
+#: usr/bin/voidbr-bspwm-tweaks:121
+msgid "O bspwmrc e o sxhkdrc viram os de exemplo do pacote bspwm (Super+Enter abre o terminal), sem polybar e sem papel de parede do VoidBR. Vale no próximo login. Para voltar, use o botão Padrão VoidBR ou rode voidbr-bspwm-tweaks --padrao-voidbr no terminal. Os arquivos atuais ficam guardados em ~/.voidbr-skel-backup-<data>."
+msgstr "bspwmrc y sxhkdrc pasan a ser los de ejemplo del paquete bspwm (Super+Enter abre la terminal), sin polybar ni fondo de VoidBR. Vale en el próximo inicio de sesión. Para volver, use el botón Predeterminado de VoidBR o ejecute voidbr-bspwm-tweaks --padrao-voidbr en la terminal. Los archivos actuales se guardan en ~/.voidbr-skel-backup-<fecha>."
+
+#: usr/bin/voidbr-bspwm-tweaks:126
+msgid "A barra do VoidBR é a polybar; o espaço dela na tela acompanha a posição e a altura."
+msgstr "La barra de VoidBR es polybar; su espacio en la pantalla sigue la posición y la altura."
+
+#: usr/bin/voidbr-bspwm-tweaks:207
+#, python-format
+msgid "a seção [%s] não está no %s."
+msgstr "la sección [%s] no está en %s."
+
+#: usr/bin/voidbr-bspwm-tweaks:263
+#, python-format
+msgid "%s não encontrado (pacote bspwm)."
+msgstr "%s no encontrado (paquete bspwm)."

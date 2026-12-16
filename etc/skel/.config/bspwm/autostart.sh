@@ -43,7 +43,8 @@ fi
 
 #Some ways to set your wallpaper besides variety or nitrogen
 #feh --bg-scale ~/.config/bspwm/wall.png &
-[ -x "$HOME/.fehbg" ] && "$HOME/.fehbg" &
+# papel de parede e repetição do teclado do VoidBR bspwm Tweaks (~/.config/voidbr/x11-tweaks.conf)
+voidbr-x11-apply &
 #wallpaper for other Arch based systems
 #feh --bg-fill /usr/share/archlinux-tweak-tool/data/wallpaper/wallpaper.png &
 #feh --randomize --bg-fill ~/Dropbox/Apps/Desktoppr/*
